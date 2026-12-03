@@ -1,5 +1,6 @@
 from flask import Flask, jsonify
 from flask_mysqldb import MySQL
+from flask_cors import CORS
 from Config import Config
 
 # Importación de las rutas (Blueprints)
@@ -15,7 +16,7 @@ from Routes.detalleRepuesto_bp import detalleRepuesto_bp
 from Routes.documentacion import documentacion_bp
 
 app = Flask(__name__, static_folder='static')
-
+CORS(app)
 app.url_map.strict_slashes = False
 
 # Configuración de base de datos (flask_mysqldb usa estas claves)
